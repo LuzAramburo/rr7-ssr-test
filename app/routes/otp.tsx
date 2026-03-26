@@ -1,5 +1,6 @@
 import type { Route } from "./+types/otp";
 import { useState } from "react";
+import { useFormStore } from "~/store";
 
 export async function loader({ params }: Route.LoaderArgs) {
   return {
@@ -9,11 +10,13 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 export default function Otp({ loaderData }: Route.ComponentProps) {
   const { code } = loaderData;
+  const title = useFormStore((s) => s.title);
   const [inputValue, setInputValue] = useState("");
 
   return (
     <div>
-      <h1>Personal Information</h1>
+      <h1>OTP</h1>
+      <p>Title: {title}</p>
       <p>{code}</p>
       <input
         className="border border-amber-50"
@@ -21,7 +24,7 @@ export default function Otp({ loaderData }: Route.ComponentProps) {
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
       />
-        <p>Is {inputValue === code ? "valid" : "invalid"}</p>
+      <p>Is {inputValue === code ? "valid" : "invalid"}</p>
     </div>
   );
 }
