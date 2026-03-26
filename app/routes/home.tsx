@@ -1,4 +1,4 @@
-import { redirect } from "react-router";
+import { redirect, Outlet } from "react-router";
 import type { Route } from "./+types/home";
 import { flowCookie } from "~/cookies.server";
 
@@ -14,8 +14,8 @@ export async function action({ request }: Route.ActionArgs) {
   const name = formData.get("name") as string;
   const cookieHeader = request.headers.get("Cookie");
   const cookie = (await flowCookie.parse(cookieHeader)) ?? {};
-  cookie.flowId = crypto.randomUUID();
-  return redirect("/personal-information", {
+  cookie.flowId = cookie.flowId ?? crypto.randomUUID();
+  return redirect("/flow/personal-information", {
     headers: { "Set-Cookie": await flowCookie.serialize(cookie) },
   });
 }
@@ -28,6 +28,7 @@ export default function Home() {
         <input className="border border-amber-50" type="text" name="name" />
         <button type="submit">Submit</button>
       </form>
+      <Outlet />
     </div>
   );
 }

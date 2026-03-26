@@ -1,4 +1,5 @@
 import type { Route } from "./+types/otp";
+import Modal from "~/components/Modal";
 import { useState } from "react";
 import { redirect } from "react-router";
 import { useFormStore } from "~/store";
@@ -21,17 +22,17 @@ export default function Otp({ loaderData }: Route.ComponentProps) {
   const [inputValue, setInputValue] = useState("");
 
   return (
-    <div>
+    <Modal>
       <h1>OTP</h1>
       <p>Title: {title}</p>
       <p>{code}</p>
       <input
-        className="border border-amber-50"
+        className="border border-gray-400"
         type="text"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
       />
       <p>Is {inputValue === code ? "valid" : "invalid"}</p>
-    </div>
+    </Modal>
   );
 }
