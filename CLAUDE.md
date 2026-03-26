@@ -39,3 +39,10 @@ This is a React Router v7 app in **framework mode with SSR enabled** (`ssr: true
 
 - **Zustand** is installed (`app/store.ts`). The store is a module singleton — survives React Router navigations but resets on hard refresh.
 - Zustand store is **not accessible in loaders** (server-side). Only use it in components.
+
+### Cookie-based flow protection
+
+- **Shared cookie instance:** `app/cookies.server.ts` exports `flowCookie` (`.server.ts` suffix keeps it out of the client bundle).
+- **Route protection:** In loaders, parse the cookie and `throw redirect("/")` if `flowId` is missing — same pattern used in `/otp` and `/personal-information`.
+- **Prefer `maxAge` over session cookies** — browser session restore makes no-`maxAge` cookies unreliable across browser restarts.
+- **`createCookie` stores arbitrary JSON** — add fields directly to the parsed object and re-serialize; no schema needed.
