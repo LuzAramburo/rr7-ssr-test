@@ -1,5 +1,6 @@
+import { redirect } from "react-router";
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
+import { flowCookie } from "~/cookies.server";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -8,6 +9,25 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
+export async function action({ request }: Route.ActionArgs) {
+  const formData = await request.formData();
+  const name = formData.get("name") as string;
+  const cookieHeader = request.headers.get("Cookie");
+  const cookie = (await flowCookie.parse(cookieHeader)) ?? {};
+  cookie.flowId = crypto.randomUUID();
+  return redirect("/personal-information", {
+    headers: { "Set-Cookie": await flowCookie.serialize(cookie) },
+  });
+}
+
 export default function Home() {
-  return <Welcome />;
+  return (
+    <div>
+      <h1>Welcome</h1>
+      <form method="post">
+        <input className="border border-amber-50" type="text" name="name" />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  );
 }

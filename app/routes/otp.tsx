@@ -1,8 +1,15 @@
 import type { Route } from "./+types/otp";
 import { useState } from "react";
+import { redirect } from "react-router";
 import { useFormStore } from "~/store";
+import { flowCookie } from "~/cookies.server";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
+  const cookieHeader = request.headers.get("Cookie");
+  const cookie = await flowCookie.parse(cookieHeader);
+  if (!cookie?.flowId) {
+    throw redirect("/");
+  }
   return {
     code: "123456",
   };

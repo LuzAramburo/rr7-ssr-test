@@ -1,6 +1,16 @@
 import { redirect, useNavigation, useSubmit } from "react-router";
 import type { Route } from "./+types/personal-information";
 import { useFormStore } from "~/store";
+import { flowCookie } from "~/cookies.server";
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const cookieHeader = request.headers.get("Cookie");
+  const cookie = await flowCookie.parse(cookieHeader);
+  if (!cookie?.flowId) {
+    throw redirect("/");
+  }
+  return null;
+}
 
 export async function action({ request }: Route.ActionArgs) {
   let formData = await request.formData();
