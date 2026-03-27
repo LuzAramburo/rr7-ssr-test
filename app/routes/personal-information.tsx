@@ -24,7 +24,7 @@ export default function PersonalInformation() {
   const submit = useSubmit();
   const setTitle = useFormStore((s) => s.setTitle);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     setTitle(formData.get("title") as string);
