@@ -21,6 +21,11 @@ export async function action({ request }: Route.ActionArgs) {
   });
 }
 
+export async function loader() {
+  console.log("home loader");
+  return null;
+}
+
 export default function Home() {
   const matches = useMatches();
   const isChildRouteActive = matches.length > 2;
