@@ -1,5 +1,4 @@
 import { redirect, useNavigation, useSubmit } from "react-router";
-import Modal from "~/components/Modal";
 import type { Route } from "./+types/personal-information";
 import { useFormStore } from "~/store";
 import { flowCookie } from "~/cookies.server";
@@ -34,12 +33,12 @@ export default function PersonalInformation() {
   const isSubmitting = navigation.state === "submitting";
 
   return (
-    <Modal>
+    <>
       <h1>Personal information</h1>
       <form method="post" onSubmit={handleSubmit}>
         <input className="border border-gray-400" type="text" name="title" />
         <button disabled={isSubmitting} type="submit">{isSubmitting ? "submit" : "submitting"}</button>
       </form>
-    </Modal>
+    </>
   );
 }

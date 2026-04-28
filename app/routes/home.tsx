@@ -1,6 +1,7 @@
-import { redirect, Outlet } from "react-router";
+import { redirect, Outlet, useMatches } from "react-router";
 import type { Route } from "./+types/home";
 import { flowCookie } from "~/cookies.server";
+import Modal from "~/components/Modal";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -21,6 +22,9 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function Home() {
+  const matches = useMatches();
+  const isChildRouteActive = matches.length > 2;
+
   return (
     <div>
       <h1>Welcome</h1>
@@ -28,7 +32,13 @@ export default function Home() {
         <input className="border border-amber-50" type="text" name="name" />
         <button type="submit">Submit</button>
       </form>
-      <Outlet />
+      {isChildRouteActive ? (
+        <Modal>
+          <Outlet />
+        </Modal>
+      ) : (
+        <Outlet />
+      )}
     </div>
   );
 }
